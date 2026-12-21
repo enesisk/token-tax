@@ -1,0 +1,207 @@
+{
+  "assumptions": {
+    "ratio_o200k": 1.32,
+    "tr_chars_per_token": 3.56,
+    "en_chars_per_token": 4.96,
+    "prompt_tr_chars": 400,
+    "reply_en_chars": 2500,
+    "turns": 10,
+    "cache_hit_share": 0.0
+  },
+  "conversation": {
+    "saved_input_tokens": 8756,
+    "saved_output_tokens": 1613,
+    "translated_chars": 29000,
+    "baseline_tokens_tr": 42773
+  },
+  "saving_share_of_text_tokens": 0.242,
+  "rows": [
+    {
+      "llm": "GPT-5 mini",
+      "mt": "Chrome yerleşik Translator (cihaz içi)",
+      "saved_usd": 0.0054,
+      "translation_usd": 0.0,
+      "net_usd": 0.0054
+    },
+    {
+      "llm": "GPT-5 mini",
+      "mt": "DeepL API Free",
+      "saved_usd": 0.0054,
+      "translation_usd": 0.0,
+      "net_usd": 0.0054
+    },
+    {
+      "llm": "GPT-5 mini",
+      "mt": "Google Cloud NMT",
+      "saved_usd": 0.0054,
+      "translation_usd": 0.58,
+      "net_usd": -0.5746
+    },
+    {
+      "llm": "GPT-5 mini",
+      "mt": "DeepL API Pro",
+      "saved_usd": 0.0054,
+      "translation_usd": 0.725,
+      "net_usd": -0.7196
+    },
+    {
+      "llm": "GPT-5 mini",
+      "mt": "Google Translation LLM",
+      "saved_usd": 0.0054,
+      "translation_usd": 0.58,
+      "net_usd": -0.5746
+    },
+    {
+      "llm": "GPT-5.2",
+      "mt": "Chrome yerleşik Translator (cihaz içi)",
+      "saved_usd": 0.0379,
+      "translation_usd": 0.0,
+      "net_usd": 0.0379
+    },
+    {
+      "llm": "GPT-5.2",
+      "mt": "DeepL API Free",
+      "saved_usd": 0.0379,
+      "translation_usd": 0.0,
+      "net_usd": 0.0379
+    },
+    {
+      "llm": "GPT-5.2",
+      "mt": "Google Cloud NMT",
+      "saved_usd": 0.0379,
+      "translation_usd": 0.58,
+      "net_usd": -0.5421
+    },
+    {
+      "llm": "GPT-5.2",
+      "mt": "DeepL API Pro",
+      "saved_usd": 0.0379,
+      "translation_usd": 0.725,
+      "net_usd": -0.6871
+    },
+    {
+      "llm": "GPT-5.2",
+      "mt": "Google Translation LLM",
+      "saved_usd": 0.0379,
+      "translation_usd": 0.58,
+      "net_usd": -0.5421
+    },
+    {
+      "llm": "GPT-5.4",
+      "mt": "Chrome yerleşik Translator (cihaz içi)",
+      "saved_usd": 0.0461,
+      "translation_usd": 0.0,
+      "net_usd": 0.0461
+    },
+    {
+      "llm": "GPT-5.4",
+      "mt": "DeepL API Free",
+      "saved_usd": 0.0461,
+      "translation_usd": 0.0,
+      "net_usd": 0.0461
+    },
+    {
+      "llm": "GPT-5.4",
+      "mt": "Google Cloud NMT",
+      "saved_usd": 0.0461,
+      "translation_usd": 0.58,
+      "net_usd": -0.5339
+    },
+    {
+      "llm": "GPT-5.4",
+      "mt": "DeepL API Pro",
+      "saved_usd": 0.0461,
+      "translation_usd": 0.725,
+      "net_usd": -0.6789
+    },
+    {
+      "llm": "GPT-5.4",
+      "mt": "Google Translation LLM",
+      "saved_usd": 0.0461,
+      "translation_usd": 0.58,
+      "net_usd": -0.5339
+    },
+    {
+      "llm": "Claude Sonnet (standart)",
+      "mt": "Chrome yerleşik Translator (cihaz içi)",
+      "saved_usd": 0.0505,
+      "translation_usd": 0.0,
+      "net_usd": 0.0505
+    },
+    {
+      "llm": "Claude Sonnet (standart)",
+      "mt": "DeepL API Free",
+      "saved_usd": 0.0505,
+      "translation_usd": 0.0,
+      "net_usd": 0.0505
+    },
+    {
+      "llm": "Claude Sonnet (standart)",
+      "mt": "Google Cloud NMT",
+      "saved_usd": 0.0505,
+      "translation_usd": 0.58,
+      "net_usd": -0.5295
+    },
+    {
+      "llm": "Claude Sonnet (standart)",
+      "mt": "DeepL API Pro",
+      "saved_usd": 0.0505,
+      "translation_usd": 0.725,
+      "net_usd": -0.6745
+    },
+    {
+      "llm": "Claude Sonnet (standart)",
+      "mt": "Google Translation LLM",
+      "saved_usd": 0.0505,
+      "translation_usd": 0.58,
+      "net_usd": -0.5295
+    },
+    {
+      "llm": "Claude Opus 4.7",
+      "mt": "Chrome yerleşik Translator (cihaz içi)",
+      "saved_usd": 0.0841,
+      "translation_usd": 0.0,
+      "net_usd": 0.0841
+    },
+    {
+      "llm": "Claude Opus 4.7",
+      "mt": "DeepL API Free",
+      "saved_usd": 0.0841,
+      "translation_usd": 0.0,
+      "net_usd": 0.0841
+    },
+    {
+      "llm": "Claude Opus 4.7",
+      "mt": "Google Cloud NMT",
+      "saved_usd": 0.0841,
+      "translation_usd": 0.58,
+      "net_usd": -0.4959
+    },
+    {
+      "llm": "Claude Opus 4.7",
+      "mt": "DeepL API Pro",
+      "saved_usd": 0.0841,
+      "translation_usd": 0.725,
+      "net_usd": -0.6409
+    },
+    {
+      "llm": "Claude Opus 4.7",
+      "mt": "Google Translation LLM",
+      "saved_usd": 0.0841,
+      "translation_usd": 0.58,
+      "net_usd": -0.4959
+    }
+  ],
+  "free_conversations_per_month": {
+    "Chrome yerleşik Translator (cihaz içi)": null,
+    "DeepL API Free": 17.24137931034483,
+    "Google Cloud NMT": 17.24137931034483
+  },
+  "breakeven_usd_per_million_chars": {
+    "GPT-5 mini": 0.19,
+    "GPT-5.2": 1.31,
+    "GPT-5.4": 1.59,
+    "Claude Sonnet (standart)": 1.74,
+    "Claude Opus 4.7": 2.9
+  }
+}

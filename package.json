@@ -1,0 +1,28 @@
+{
+  "name": "token-tax",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Türkçe yaz, Türkçe oku; model İngilizce görsün. TR⇄EN görünmez çeviri ile LLM token vergisini ölçen ve azaltan Chrome eklentisi.",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test \"tests/unit/*.test.*\"",
+    "e2e": "node tests/e2e/run.mjs",
+    "bench": "cd bench && npm install && node measure.mjs && cd .. && python3 bench/cost_model.py",
+    "build:vendor": "node scripts/build-vendor.mjs",
+    "zip": "node scripts/zip.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "gpt-tokenizer": "^4.1.2",
+    "jsdom": "^31.3.0",
+    "marked": "^18.4.2",
+    "playwright-core": "^1.63.0",
+    "prosemirror-commands": "^1.7.2",
+    "prosemirror-keymap": "^1.2.3",
+    "prosemirror-model": "^1.25.13",
+    "prosemirror-schema-basic": "^1.2.5",
+    "prosemirror-state": "^1.4.4",
+    "prosemirror-view": "^1.44.4"
+  }
+}
