@@ -204,8 +204,13 @@ try {
       "Can you write a short Instagram caption for Acar Home's porcelain dinnerware set for the New Year campaign? The tone should be warm but not over the top.");
     assert.equal(log.deepl.length, deeplCountBefore, "Chrome modunda ağ çağrısı yapılmamalı");
   });
+  await step("Claude: araç kullanımıyla bölünmüş cevabın iki bloğu da çevrildi", async () => {
+    const views = page.locator(".tt-view.tt-assistant");
+    await page.waitForFunction(() => document.querySelectorAll(".tt-view.tt-assistant").length >= 2, null, { timeout: 15000 });
+    assert.match(await views.nth(0).textContent(), /Önce yemek takımı paylaşımlarında/);
+  });
   await step("Claude: cevap data-is-streaming=false olunca çevrildi (alıntı ve liste dahil)", async () => {
-    const view = page.locator(".tt-view.tt-assistant").first();
+    const view = page.locator(".tt-view.tt-assistant").nth(1);
     await view.waitFor({ timeout: 15000 });
     const text = await view.textContent();
     assert.match(text, /Kullanabileceğin kısa bir metin:/);
@@ -262,6 +267,19 @@ try {
   const unk = [...unknown(), ...(await page.evaluate(() => window.__unknown || []))];
   await step("Sahte çevirmen sözlüğünde eksik metin kalmadı", async () => {
     assert.deepEqual(unk, []);
+  });
+
+  // En sonda: eklentiyi yeniden yüklemek diğer adımların bağlantısını da koparır.
+  await step("Eklenti güncellenince açık sekme takılmıyor: uyarı çıkıyor, mesaj normal gidiyor", async () => {
+    await page.bringToFront();
+    const before = (await submitted()).length;
+    await sw.evaluate(() => chrome.runtime.reload()).catch(() => {});
+    await page.waitForTimeout(1500);
+    await page.bringToFront();
+    await typeAndSend("Bugün hava nasıl olacak, şemsiye almalı mıyım?");
+    await page.waitForFunction((n) => window.__submitted.length === n + 1, before, { timeout: 8000 });
+    assert.equal((await submitted()).at(-1), "Bugün hava nasıl olacak, şemsiye almalı mıyım?");
+    assert.match(await page.locator(".tt-pill").textContent(), /sayfayı yenile/);
   });
 } finally {
   await ctx.close().catch(() => {});

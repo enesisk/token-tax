@@ -1,0 +1,1002 @@
+{
+ "source": "NTREX-128 (CC BY-SA 4.0)",
+ "english_tokens": {
+  "cl100k": 54247,
+  "o200k": 53857,
+  "gemma": 53245
+ },
+ "rows": [
+  {
+   "code": "div",
+   "name": "Divehi",
+   "sentences": 1997,
+   "cl100k": 10.5062,
+   "o200k": 10.5812,
+   "gemma": 5.6991
+  },
+  {
+   "code": "bod",
+   "name": "Tibetan",
+   "sentences": 1997,
+   "cl100k": 10.9887,
+   "o200k": 7.9547,
+   "gemma": 3.6365
+  },
+  {
+   "code": "lao",
+   "name": "Lao",
+   "sentences": 1997,
+   "cl100k": 9.065,
+   "o200k": 7.8506,
+   "gemma": 4.626
+  },
+  {
+   "code": "dzo",
+   "name": "Dzongkha",
+   "sentences": 1997,
+   "cl100k": 9.0706,
+   "o200k": 6.7082,
+   "gemma": 3.1739
+  },
+  {
+   "code": "amh",
+   "name": "Amharic",
+   "sentences": 1997,
+   "cl100k": 7.1797,
+   "o200k": 5.4457,
+   "gemma": 3.0361
+  },
+  {
+   "code": "tir",
+   "name": "Tigrinya",
+   "sentences": 1997,
+   "cl100k": 7.0413,
+   "o200k": 5.3906,
+   "gemma": 3.1336
+  },
+  {
+   "code": "mya",
+   "name": "Myanmar",
+   "sentences": 1997,
+   "cl100k": 10.9818,
+   "o200k": 3.2034,
+   "gemma": 5.4882
+  },
+  {
+   "code": "khm",
+   "name": "Khmer",
+   "sentences": 1997,
+   "cl100k": 8.2216,
+   "o200k": 3.1535,
+   "gemma": 5.0343
+  },
+  {
+   "code": "yor",
+   "name": "Yoruba",
+   "sentences": 1997,
+   "cl100k": 3.7849,
+   "o200k": 3.0025,
+   "gemma": 3.1754
+  },
+  {
+   "code": "uig",
+   "name": "Uighur",
+   "sentences": 1997,
+   "cl100k": 5.7538,
+   "o200k": 2.7928,
+   "gemma": 3.8432
+  },
+  {
+   "code": "ckb-Arab",
+   "name": "Central Kurdish (Sorani)",
+   "sentences": 1997,
+   "cl100k": 4.7812,
+   "o200k": 2.7455,
+   "gemma": 2.8726
+  },
+  {
+   "code": "sin",
+   "name": "Sinhala",
+   "sentences": 1997,
+   "cl100k": 8.6228,
+   "o200k": 2.6598,
+   "gemma": 4.0871
+  },
+  {
+   "code": "pan",
+   "name": "Panjabi",
+   "sentences": 1997,
+   "cl100k": 7.3273,
+   "o200k": 2.4652,
+   "gemma": 3.0739
+  },
+  {
+   "code": "ton",
+   "name": "Tonga (Tonga Islands)",
+   "sentences": 1997,
+   "cl100k": 3.1937,
+   "o200k": 2.1792,
+   "gemma": 2.4521
+  },
+  {
+   "code": "srp-Cyrl",
+   "name": "Serbian (Cyrillic)",
+   "sentences": 1997,
+   "cl100k": 2.9977,
+   "o200k": 2.1033,
+   "gemma": 2.0906
+  },
+  {
+   "code": "ell",
+   "name": "Greek",
+   "sentences": 1997,
+   "cl100k": 4.8825,
+   "o200k": 2.0986,
+   "gemma": 2.2522
+  },
+  {
+   "code": "ewe",
+   "name": "Ewe",
+   "sentences": 1997,
+   "cl100k": 2.4272,
+   "o200k": 2.0652,
+   "gemma": 1.9755
+  },
+  {
+   "code": "ven",
+   "name": "Venda",
+   "sentences": 1997,
+   "cl100k": 2.5057,
+   "o200k": 2.0637,
+   "gemma": 2.2471
+  },
+  {
+   "code": "tam",
+   "name": "Tamil",
+   "sentences": 1997,
+   "cl100k": 7.711,
+   "o200k": 2.0493,
+   "gemma": 2.6933
+  },
+  {
+   "code": "tah",
+   "name": "Tahitian",
+   "sentences": 1997,
+   "cl100k": 2.3186,
+   "o200k": 2.0427,
+   "gemma": 2.1878
+  },
+  {
+   "code": "mal",
+   "name": "Malayalam",
+   "sentences": 1997,
+   "cl100k": 9.1375,
+   "o200k": 1.9897,
+   "gemma": 3.3643
+  },
+  {
+   "code": "tsn",
+   "name": "Tswana",
+   "sentences": 1997,
+   "cl100k": 2.309,
+   "o200k": 1.954,
+   "gemma": 2.1222
+  },
+  {
+   "code": "kan",
+   "name": "Kannada",
+   "sentences": 1997,
+   "cl100k": 8.5492,
+   "o200k": 1.8926,
+   "gemma": 3.233
+  },
+  {
+   "code": "kmr",
+   "name": "Northern Kurdish (Kurmanji)",
+   "sentences": 1997,
+   "cl100k": 2.0387,
+   "o200k": 1.8605,
+   "gemma": 1.8404
+  },
+  {
+   "code": "lav",
+   "name": "Latvian",
+   "sentences": 1997,
+   "cl100k": 2.368,
+   "o200k": 1.8567,
+   "gemma": 1.851
+  },
+  {
+   "code": "tgk-Cyrl",
+   "name": "Tajik (Cyrillic)",
+   "sentences": 1997,
+   "cl100k": 3.4273,
+   "o200k": 1.8457,
+   "gemma": 2.3881
+  },
+  {
+   "code": "mar",
+   "name": "Marathi",
+   "sentences": 1997,
+   "cl100k": 5.0002,
+   "o200k": 1.8409,
+   "gemma": 2.3018
+  },
+  {
+   "code": "mon",
+   "name": "Mongolian",
+   "sentences": 1997,
+   "cl100k": 3.6012,
+   "o200k": 1.8313,
+   "gemma": 2.5533
+  },
+  {
+   "code": "fij",
+   "name": "Fijian",
+   "sentences": 1997,
+   "cl100k": 2.1248,
+   "o200k": 1.8215,
+   "gemma": 1.9008
+  },
+  {
+   "code": "mlg",
+   "name": "Malagasy",
+   "sentences": 1997,
+   "cl100k": 2.2675,
+   "o200k": 1.8182,
+   "gemma": 2.0625
+  },
+  {
+   "code": "uzb",
+   "name": "Uzbek",
+   "sentences": 1997,
+   "cl100k": 2.264,
+   "o200k": 1.8151,
+   "gemma": 2.0005
+  },
+  {
+   "code": "bem",
+   "name": "Bemba",
+   "sentences": 1997,
+   "cl100k": 2.055,
+   "o200k": 1.8029,
+   "gemma": 1.8797
+  },
+  {
+   "code": "tha",
+   "name": "Thai",
+   "sentences": 1997,
+   "cl100k": 3.8918,
+   "o200k": 1.801,
+   "gemma": 1.7445
+  },
+  {
+   "code": "hun",
+   "name": "Hungarian",
+   "sentences": 1997,
+   "cl100k": 2.1435,
+   "o200k": 1.799,
+   "gemma": 1.6801
+  },
+  {
+   "code": "tel",
+   "name": "Telugu",
+   "sentences": 1997,
+   "cl100k": 7.8576,
+   "o200k": 1.7986,
+   "gemma": 2.7464
+  },
+  {
+   "code": "gle",
+   "name": "Irish",
+   "sentences": 1997,
+   "cl100k": 2.2238,
+   "o200k": 1.786,
+   "gemma": 2.0505
+  },
+  {
+   "code": "ssw",
+   "name": "Swati",
+   "sentences": 1997,
+   "cl100k": 2.1212,
+   "o200k": 1.784,
+   "gemma": 1.9331
+  },
+  {
+   "code": "mlt",
+   "name": "Maltese",
+   "sentences": 1997,
+   "cl100k": 2.2933,
+   "o200k": 1.7802,
+   "gemma": 1.9376
+  },
+  {
+   "code": "mkd",
+   "name": "Macedonian",
+   "sentences": 1997,
+   "cl100k": 2.7457,
+   "o200k": 1.7785,
+   "gemma": 1.8072
+  },
+  {
+   "code": "bel",
+   "name": "Belarusian",
+   "sentences": 1997,
+   "cl100k": 3.0797,
+   "o200k": 1.7733,
+   "gemma": 2.0398
+  },
+  {
+   "code": "guj",
+   "name": "Gujarati",
+   "sentences": 1997,
+   "cl100k": 7.4927,
+   "o200k": 1.7698,
+   "gemma": 2.9816
+  },
+  {
+   "code": "sna-Latn",
+   "name": "Shona (Latin)",
+   "sentences": 1997,
+   "cl100k": 2.1754,
+   "o200k": 1.7634,
+   "gemma": 1.9094
+  },
+  {
+   "code": "ukr",
+   "name": "Ukrainian",
+   "sentences": 1997,
+   "cl100k": 2.9132,
+   "o200k": 1.7632,
+   "gemma": 1.6826
+  },
+  {
+   "code": "shi",
+   "name": "Shilha",
+   "sentences": 1997,
+   "cl100k": 2.9228,
+   "o200k": 1.7626,
+   "gemma": 1.8133
+  },
+  {
+   "code": "kin",
+   "name": "Kinyarwanda",
+   "sentences": 1997,
+   "cl100k": 2.2133,
+   "o200k": 1.7623,
+   "gemma": 2.0547
+  },
+  {
+   "code": "sqi",
+   "name": "Albanian",
+   "sentences": 1997,
+   "cl100k": 2.1434,
+   "o200k": 1.7594,
+   "gemma": 1.949
+  },
+  {
+   "code": "mri",
+   "name": "Maori",
+   "sentences": 1997,
+   "cl100k": 2.2181,
+   "o200k": 1.7442,
+   "gemma": 1.9517
+  },
+  {
+   "code": "bul",
+   "name": "Bulgarian",
+   "sentences": 1997,
+   "cl100k": 2.6403,
+   "o200k": 1.7432,
+   "gemma": 1.6601
+  },
+  {
+   "code": "nde",
+   "name": "North Ndebele",
+   "sentences": 1997,
+   "cl100k": 2.1958,
+   "o200k": 1.7428,
+   "gemma": 1.9978
+  },
+  {
+   "code": "pus",
+   "name": "Pushto",
+   "sentences": 1997,
+   "cl100k": 3.8353,
+   "o200k": 1.7377,
+   "gemma": 2.2879
+  },
+  {
+   "code": "hmn",
+   "name": "Hmong",
+   "sentences": 1997,
+   "cl100k": 2.5603,
+   "o200k": 1.7306,
+   "gemma": 2.2569
+  },
+  {
+   "code": "lit",
+   "name": "Lithuanian",
+   "sentences": 1997,
+   "cl100k": 2.2194,
+   "o200k": 1.7167,
+   "gemma": 1.6517
+  },
+  {
+   "code": "snd-Arab",
+   "name": "Sindhi (Arabic)",
+   "sentences": 1997,
+   "cl100k": 3.8583,
+   "o200k": 1.7138,
+   "gemma": 2.3647
+  },
+  {
+   "code": "nso",
+   "name": "Northern Sotho",
+   "sentences": 1997,
+   "cl100k": 2.0255,
+   "o200k": 1.712,
+   "gemma": 1.8319
+  },
+  {
+   "code": "hye",
+   "name": "Armenian",
+   "sentences": 1997,
+   "cl100k": 8.8627,
+   "o200k": 1.7039,
+   "gemma": 2.8417
+  },
+  {
+   "code": "pol",
+   "name": "Polish",
+   "sentences": 1997,
+   "cl100k": 1.9508,
+   "o200k": 1.6989,
+   "gemma": 1.5327
+  },
+  {
+   "code": "tuk",
+   "name": "Turkmen",
+   "sentences": 1997,
+   "cl100k": 2.4648,
+   "o200k": 1.6953,
+   "gemma": 2.0951
+  },
+  {
+   "code": "kat",
+   "name": "Georgian",
+   "sentences": 1997,
+   "cl100k": 8.9852,
+   "o200k": 1.6941,
+   "gemma": 3.4668
+  },
+  {
+   "code": "smo",
+   "name": "Samoan",
+   "sentences": 1997,
+   "cl100k": 2.0725,
+   "o200k": 1.6881,
+   "gemma": 1.8805
+  },
+  {
+   "code": "som",
+   "name": "Somali",
+   "sentences": 1997,
+   "cl100k": 2.1116,
+   "o200k": 1.6755,
+   "gemma": 1.8867
+  },
+  {
+   "code": "jpn",
+   "name": "Japanese",
+   "sentences": 1997,
+   "cl100k": 2.2466,
+   "o200k": 1.6697,
+   "gemma": 1.1719
+  },
+  {
+   "code": "tat",
+   "name": "Tatar",
+   "sentences": 1997,
+   "cl100k": 3.4403,
+   "o200k": 1.6686,
+   "gemma": 2.0845
+  },
+  {
+   "code": "bak",
+   "name": "Bashkir",
+   "sentences": 1997,
+   "cl100k": 3.8848,
+   "o200k": 1.6556,
+   "gemma": 2.3423
+  },
+  {
+   "code": "ben",
+   "name": "Bengali",
+   "sentences": 1997,
+   "cl100k": 5.4758,
+   "o200k": 1.6408,
+   "gemma": 2.6069
+  },
+  {
+   "code": "cym",
+   "name": "Welsh",
+   "sentences": 1997,
+   "cl100k": 2.0314,
+   "o200k": 1.64,
+   "gemma": 1.8678
+  },
+  {
+   "code": "aze-Latn",
+   "name": "Azerbaijani (Latin)",
+   "sentences": 1997,
+   "cl100k": 2.459,
+   "o200k": 1.6294,
+   "gemma": 1.9768
+  },
+  {
+   "code": "nep",
+   "name": "Nepali",
+   "sentences": 1997,
+   "cl100k": 4.6414,
+   "o200k": 1.6254,
+   "gemma": 2.1708
+  },
+  {
+   "code": "ron",
+   "name": "Romanian",
+   "sentences": 1997,
+   "cl100k": 1.8683,
+   "o200k": 1.6198,
+   "gemma": 1.5512
+  },
+  {
+   "code": "slk",
+   "name": "Slovak",
+   "sentences": 1997,
+   "cl100k": 2.0224,
+   "o200k": 1.6191,
+   "gemma": 1.5505
+  },
+  {
+   "code": "xho",
+   "name": "Xhosa",
+   "sentences": 1997,
+   "cl100k": 2.0055,
+   "o200k": 1.6134,
+   "gemma": 1.8468
+  },
+  {
+   "code": "kaz",
+   "name": "Kazakh",
+   "sentences": 1997,
+   "cl100k": 3.6558,
+   "o200k": 1.605,
+   "gemma": 2.2953
+  },
+  {
+   "code": "urd",
+   "name": "Urdu",
+   "sentences": 1997,
+   "cl100k": 4.1711,
+   "o200k": 1.6015,
+   "gemma": 1.9112
+  },
+  {
+   "code": "wol",
+   "name": "Wolof",
+   "sentences": 1997,
+   "cl100k": 1.7749,
+   "o200k": 1.6009,
+   "gemma": 1.6082
+  },
+  {
+   "code": "nya",
+   "name": "Chichewa",
+   "sentences": 1997,
+   "cl100k": 2.0385,
+   "o200k": 1.5966,
+   "gemma": 1.7876
+  },
+  {
+   "code": "hin",
+   "name": "Hindi",
+   "sentences": 1997,
+   "cl100k": 4.765,
+   "o200k": 1.5944,
+   "gemma": 1.9265
+  },
+  {
+   "code": "isl",
+   "name": "Icelandic",
+   "sentences": 1997,
+   "cl100k": 2.1639,
+   "o200k": 1.5926,
+   "gemma": 1.8578
+  },
+  {
+   "code": "eus",
+   "name": "Basque",
+   "sentences": 1997,
+   "cl100k": 1.8674,
+   "o200k": 1.5882,
+   "gemma": 1.6767
+  },
+  {
+   "code": "ltz",
+   "name": "Luxembourgish",
+   "sentences": 1997,
+   "cl100k": 1.8779,
+   "o200k": 1.5855,
+   "gemma": 1.6692
+  },
+  {
+   "code": "kir",
+   "name": "Kyrgyz",
+   "sentences": 1997,
+   "cl100k": 3.2455,
+   "o200k": 1.5831,
+   "gemma": 2.2208
+  },
+  {
+   "code": "fao",
+   "name": "Faroese",
+   "sentences": 1997,
+   "cl100k": 1.9757,
+   "o200k": 1.5664,
+   "gemma": 1.7527
+  },
+  {
+   "code": "ces",
+   "name": "Czech",
+   "sentences": 1997,
+   "cl100k": 2.0066,
+   "o200k": 1.5561,
+   "gemma": 1.4751
+  },
+  {
+   "code": "yue",
+   "name": "Cantonese",
+   "sentences": 1997,
+   "cl100k": 2.2743,
+   "o200k": 1.5405,
+   "gemma": 1.1789
+  },
+  {
+   "code": "prs",
+   "name": "Dari",
+   "sentences": 1997,
+   "cl100k": 3.1992,
+   "o200k": 1.5379,
+   "gemma": 1.4981
+  },
+  {
+   "code": "zul",
+   "name": "Zulu",
+   "sentences": 1997,
+   "cl100k": 1.9043,
+   "o200k": 1.5326,
+   "gemma": 1.7504
+  },
+  {
+   "code": "hau",
+   "name": "Hausa",
+   "sentences": 1997,
+   "cl100k": 1.9474,
+   "o200k": 1.5169,
+   "gemma": 1.682
+  },
+  {
+   "code": "fin",
+   "name": "Finnish",
+   "sentences": 1997,
+   "cl100k": 1.9156,
+   "o200k": 1.5167,
+   "gemma": 1.5568
+  },
+  {
+   "code": "heb",
+   "name": "Hebrew",
+   "sentences": 1997,
+   "cl100k": 3.5682,
+   "o200k": 1.5137,
+   "gemma": 1.6544
+  },
+  {
+   "code": "srp-Latn",
+   "name": "Serbian (Latin)",
+   "sentences": 1997,
+   "cl100k": 1.8515,
+   "o200k": 1.5137,
+   "gemma": 1.6191
+  },
+  {
+   "code": "kor",
+   "name": "Korean",
+   "sentences": 1997,
+   "cl100k": 2.4192,
+   "o200k": 1.5087,
+   "gemma": 1.6676
+  },
+  {
+   "code": "slv",
+   "name": "Slovenian",
+   "sentences": 1997,
+   "cl100k": 1.8369,
+   "o200k": 1.5054,
+   "gemma": 1.5604
+  },
+  {
+   "code": "ibo",
+   "name": "Igbo",
+   "sentences": 1997,
+   "cl100k": 2.1705,
+   "o200k": 1.5038,
+   "gemma": 1.9779
+  },
+  {
+   "code": "mey",
+   "name": "Hassaniyya",
+   "sentences": 1997,
+   "cl100k": 2.849,
+   "o200k": 1.4953,
+   "gemma": 1.5731
+  },
+  {
+   "code": "fas",
+   "name": "Persian",
+   "sentences": 1997,
+   "cl100k": 3.1629,
+   "o200k": 1.4937,
+   "gemma": 1.4171
+  },
+  {
+   "code": "hrv",
+   "name": "Croatian",
+   "sentences": 1997,
+   "cl100k": 1.8349,
+   "o200k": 1.4854,
+   "gemma": 1.6069
+  },
+  {
+   "code": "fil",
+   "name": "Filipino",
+   "sentences": 1997,
+   "cl100k": 1.7757,
+   "o200k": 1.475,
+   "gemma": 1.5471
+  },
+  {
+   "code": "fuc",
+   "name": "Pulaar",
+   "sentences": 1997,
+   "cl100k": 1.6335,
+   "o200k": 1.4737,
+   "gemma": 1.5089
+  },
+  {
+   "code": "bos",
+   "name": "Bosnian",
+   "sentences": 1997,
+   "cl100k": 1.816,
+   "o200k": 1.4735,
+   "gemma": 1.59
+  },
+  {
+   "code": "vie",
+   "name": "Vietnamese",
+   "sentences": 1997,
+   "cl100k": 2.4004,
+   "o200k": 1.4714,
+   "gemma": 1.3579
+  },
+  {
+   "code": "rus",
+   "name": "Russian",
+   "sentences": 1997,
+   "cl100k": 2.4476,
+   "o200k": 1.4559,
+   "gemma": 1.4176
+  },
+  {
+   "code": "est",
+   "name": "Estonian",
+   "sentences": 1997,
+   "cl100k": 1.7863,
+   "o200k": 1.4492,
+   "gemma": 1.5578
+  },
+  {
+   "code": "swa",
+   "name": "Swahili",
+   "sentences": 1997,
+   "cl100k": 1.9189,
+   "o200k": 1.4479,
+   "gemma": 1.5817
+  },
+  {
+   "code": "cat",
+   "name": "Catalan",
+   "sentences": 1997,
+   "cl100k": 1.6495,
+   "o200k": 1.4349,
+   "gemma": 1.4728
+  },
+  {
+   "code": "zho-TW",
+   "name": "Chinese (Traditional)",
+   "sentences": 1997,
+   "cl100k": 2.101,
+   "o200k": 1.4323,
+   "gemma": 1.1378
+  },
+  {
+   "code": "arb",
+   "name": "Arabic",
+   "sentences": 1997,
+   "cl100k": 3.0735,
+   "o200k": 1.4168,
+   "gemma": 1.5288
+  },
+  {
+   "code": "tur",
+   "name": "Turkish",
+   "sentences": 1997,
+   "cl100k": 1.8798,
+   "o200k": 1.4147,
+   "gemma": 1.3934
+  },
+  {
+   "code": "afr",
+   "name": "Afrikaans",
+   "sentences": 1997,
+   "cl100k": 1.6371,
+   "o200k": 1.3998,
+   "gemma": 1.4425
+  },
+  {
+   "code": "orm",
+   "name": "Oromo",
+   "sentences": 1997,
+   "cl100k": 1.7165,
+   "o200k": 1.3955,
+   "gemma": 1.5323
+  },
+  {
+   "code": "ita",
+   "name": "Italian",
+   "sentences": 1997,
+   "cl100k": 1.5385,
+   "o200k": 1.3838,
+   "gemma": 1.2626
+  },
+  {
+   "code": "fra",
+   "name": "French",
+   "sentences": 1997,
+   "cl100k": 1.5627,
+   "o200k": 1.3439,
+   "gemma": 1.3456
+  },
+  {
+   "code": "nno",
+   "name": "Norwegian Nynorsk",
+   "sentences": 1997,
+   "cl100k": 1.5401,
+   "o200k": 1.3327,
+   "gemma": 1.3276
+  },
+  {
+   "code": "dan",
+   "name": "Danish",
+   "sentences": 1997,
+   "cl100k": 1.5294,
+   "o200k": 1.332,
+   "gemma": 1.3043
+  },
+  {
+   "code": "fra-CA",
+   "name": "French (Canada)",
+   "sentences": 1997,
+   "cl100k": 1.5366,
+   "o200k": 1.3248,
+   "gemma": 1.3223
+  },
+  {
+   "code": "nob",
+   "name": "Norwegian Bokmål",
+   "sentences": 1997,
+   "cl100k": 1.4969,
+   "o200k": 1.3101,
+   "gemma": 1.2852
+  },
+  {
+   "code": "swe",
+   "name": "Swedish",
+   "sentences": 1997,
+   "cl100k": 1.5102,
+   "o200k": 1.3084,
+   "gemma": 1.262
+  },
+  {
+   "code": "deu",
+   "name": "German",
+   "sentences": 1997,
+   "cl100k": 1.5473,
+   "o200k": 1.2922,
+   "gemma": 1.2385
+  },
+  {
+   "code": "nld",
+   "name": "Dutch",
+   "sentences": 1997,
+   "cl100k": 1.6024,
+   "o200k": 1.2718,
+   "gemma": 1.339
+  },
+  {
+   "code": "glg",
+   "name": "Galician",
+   "sentences": 1997,
+   "cl100k": 1.4706,
+   "o200k": 1.2675,
+   "gemma": 1.2537
+  },
+  {
+   "code": "ind",
+   "name": "Indonesian",
+   "sentences": 1997,
+   "cl100k": 1.5489,
+   "o200k": 1.2613,
+   "gemma": 1.1132
+  },
+  {
+   "code": "msa",
+   "name": "Malay",
+   "sentences": 1997,
+   "cl100k": 1.5413,
+   "o200k": 1.2571,
+   "gemma": 1.1389
+  },
+  {
+   "code": "zho-CN",
+   "name": "Chinese (Simplified)",
+   "sentences": 1997,
+   "cl100k": 1.8708,
+   "o200k": 1.2494,
+   "gemma": 1.0911
+  },
+  {
+   "code": "spa-MX",
+   "name": "Spanish (Mexico)",
+   "sentences": 1997,
+   "cl100k": 1.4452,
+   "o200k": 1.2462,
+   "gemma": 1.1945
+  },
+  {
+   "code": "spa",
+   "name": "Spanish",
+   "sentences": 1997,
+   "cl100k": 1.4448,
+   "o200k": 1.2459,
+   "gemma": 1.199
+  },
+  {
+   "code": "por",
+   "name": "Portuguese",
+   "sentences": 1997,
+   "cl100k": 1.4566,
+   "o200k": 1.222,
+   "gemma": 1.224
+  },
+  {
+   "code": "por-BR",
+   "name": "Portuguese (Brazil)",
+   "sentences": 1997,
+   "cl100k": 1.3917,
+   "o200k": 1.1645,
+   "gemma": 1.1632
+  }
+ ]
+}

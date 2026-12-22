@@ -18,7 +18,18 @@ Aynı anlamı taşıyan metin Türkçede daha fazla token tutuyor. Bunu 7 tokeni
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Türkçe / İngilizce token | **1,32×** | 1,23× | 1,29× | 1,49× | 1,74× | 1,84× | 2,01× |
 
-GPT-5 ailesinde bu **metin tokenlarında ~%24 tasarruf** demek. Eklentinin uçtan uca testinde model cevapları Türkçe yazılsaydı **%22–26** daha fazla token tutacaktı.
+GPT-5 ailesinde bu **metin tokenlarında ~%24 tasarruf** demek. Test senaryolarındaki model cevapları İngilizce yazıldığında, Türkçesine göre **~%27 daha az** token tuttu (488 / 665).
+
+### 124 çeviride ölçüm
+
+Aynı 1.997 cümlelik haber metnini NTREX-128'deki bütün dillerde saydım (`bench/measure_langs.mjs`, sonuçlar `bench/results/langs.csv`):
+
+- Türkçenin fazladan yükü GPT-4'te %88'di, GPT-4o/GPT-5'te **%41**. Sorun gerçek ama küçülüyor.
+- Türkçe GPT-4o/5'te 124 çeviri içinde **105. sırada**. Hintçe 1,59, Arapça 1,42; asıl ağır yük Divehi (10,6), Tibetçe (8,0), Laoca (7,9), Amharca (5,4) gibi dillerde.
+- Türkçe karaktersiz yazmak ("tesekkurler") GPT-4o/5'te haber metninde token sayısını %6 artırıyor.
+- Metin İngilizceden çevrildiği için oranlar bir miktar yukarı kaymış olabilir.
+
+Kendi cümleni denemek için: `docs/site/index.html` (canlı tokenizer ve dil sıralaması).
 
 ### Dürüst kısım
 
@@ -66,7 +77,7 @@ Mimari ve kararlar: [docs/02-teknik-mimari.md](docs/02-teknik-mimari.md)
 extension/   Chrome eklentisi (derleme adımı yok, olduğu gibi yüklenir)
 bench/       Token ölçümü (7 tokenizer), maliyet modeli, grafikler, Claude API sayım betiği
 tests/unit   25 birim testi
-tests/e2e    Gerçek Chrome + eklenti + sahte ChatGPT/Claude/DeepL, 19 adım
+tests/e2e    Gerçek Chrome + eklenti + sahte ChatGPT/Claude/DeepL, 21 adım
 docs/        Araştırma raporu, mimari, yol haritası, gizlilik politikası taslağı
 ```
 
@@ -80,7 +91,7 @@ node bench/count_claude.mjs   # güncel Claude tokenizer'ı (ANTHROPIC_API_KEY i
 
 ## Sınırlar
 
-- Testler sahte ChatGPT/Claude sayfalarında geçiyor. Gerçek siteler arayüzü sık değiştirir; bir şey bozulursa düzeltilecek tek dosya `extension/src/content/sites.js`.
+- Otomatik testler sahte ChatGPT/Claude sayfalarında geçiyor. Gerçek claude.ai'de elle denendi, gerçek chatgpt.com'da henüz denenmedi. Gerçek siteler arayüzü sık değiştirir; seçiciler bozulursa bakılacak ilk dosya `extension/src/content/sites.js`.
 - Sohbet geçmişi sitede İngilizce saklanır; telefondan açınca İngilizce görünür.
 - Düşünen (reasoning) modellerde görünmeyen düşünme tokenları zaten İngilizce; tasarruf görünür metinle sınırlı.
 - Çeviri kalitesi motora bağlı. İnce, kültürel ya da duygusal içerikte `Alt+Enter` ile çevirmeden gönder.
@@ -89,4 +100,4 @@ node bench/count_claude.mjs   # güncel Claude tokenizer'ı (ANTHROPIC_API_KEY i
 
 Kod: MIT. `extension/vendor/o200k.js`: [gpt-tokenizer](https://github.com/niieani/gpt-tokenizer) (MIT). `bench/data/ntrex`: [NTREX-128](https://github.com/MicrosoftTranslator/NTREX), Microsoft, CC BY-SA 4.0.
 
-Fikir: OpenAI Türkiye'den Altan Bey'in bir konferansta anlattığı "Türkçe daha çok token yakıyor" gözlemi.
+Fikir: Altınbaş Üniversitesi'ndeki bir konuşmada duyduğum "Türkçe daha çok token yakıyor" gözlemi.

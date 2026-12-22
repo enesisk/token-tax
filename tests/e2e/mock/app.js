@@ -97,6 +97,15 @@ function reply() {
     wrap.className = "turn assistant";
     const r = document.createElement("div");
     r.className = "font-claude-response";
+    if (SCENARIOS[SITE].preamble) {
+      const pre = document.createElement("div");
+      pre.className = "standard-markdown";
+      pre.innerHTML = SCENARIOS[SITE].preamble;
+      const tool = document.createElement("div");
+      tool.className = "tool-use";
+      tool.textContent = "Searched the web ›";
+      r.append(pre, tool);
+    }
     content = document.createElement("div");
     content.className = "standard-markdown";
     r.appendChild(content);

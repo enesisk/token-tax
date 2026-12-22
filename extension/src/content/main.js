@@ -84,13 +84,29 @@
   window.addEventListener("keydown", onKey, true);
   window.addEventListener("click", onClick, true);
 
+  // Eklenti güncellenince/kaldırılınca bu sekmedeki eski kod "yetim" kalır: chrome.* API'leri
+  // gider. O durumda hiçbir şeye karışma, mesaj normal gitsin; bir kez "sayfayı yenile" de.
+  let retired = false;
+  function alive() {
+    try { return !!(chrome.runtime && chrome.runtime.id); } catch { return false; }
+  }
+  function retireIfOrphaned() {
+    if (retired) return true;
+    if (alive()) return false;
+    retired = true;
+    window.removeEventListener("keydown", onKey, true);
+    window.removeEventListener("click", onClick, true);
+    TT.ui.pill("Token Tax güncellendi. Çeviri için sayfayı yenile (F5). Bu mesaj çevrilmeden gidecek.", "error", null, 9000);
+    return true;
+  }
+
   function composerFromEvent(target) {
     const c = TT.composer.findComposer(site, target);
     return c && (c === target || c.contains(target)) ? c : null;
   }
 
   function onKey(e) {
-    if (!active() || bypass) return;
+    if (retireIfOrphaned() || !active() || bypass) return;
     if (e.altKey && (e.key === "t" || e.key === "T" || e.code === "KeyT")) {
       const c = composerFromEvent(e.target);
       if (!c) return;
@@ -111,7 +127,7 @@
   }
 
   function onClick(e) {
-    if (!active() || bypass || !e.target.closest) return;
+    if (retireIfOrphaned() || !active() || bypass || !e.target.closest) return;
     const btn = e.target.closest(site.send.join(","));
     if (!btn) return;
     const c = TT.composer.findComposer(site, btn);
@@ -195,9 +211,25 @@
   }
 
   function scan() {
-    if (!active()) return;
+    if (retired || !alive() || !active()) return;
     for (const el of outermost(TT.sites.all(document, site.user))) handleUser(el);
-    if (settings.translateResponses) for (const el of outermost(TT.sites.all(document, site.assistant))) handleAssistant(el);
+    if (settings.translateResponses) {
+      for (const el of outermost(TT.sites.all(document, site.assistant))) {
+        // Bir cevap birden çok metin bloğundan oluşabilir (araç kullanımı, arama, harita arasında).
+        // Her bloğu ayrı ayrı çevir.
+        for (const content of contentsOf(el, site.assistantContent)) handleAssistant(el, content);
+      }
+    }
+  }
+
+  function contentsOf(el, selectors) {
+    for (const sel of selectors) {
+      try {
+        const hits = [...el.querySelectorAll(sel)].filter((n) => !n.closest(".tt-view") && !n.classList.contains("tt-translated"));
+        if (hits.length) return outermost(hits);
+      } catch { /* */ }
+    }
+    return [el];
   }
 
   function handleUser(el) {
@@ -226,25 +258,24 @@
     return false;
   }
 
-  function handleAssistant(el) {
-    const content = contentOf(el, site.assistantContent);
+  function handleAssistant(el, content) {
     const src = content.textContent || "";
-    const st = state.get(el);
+    const st = state.get(content);
     const now = Date.now();
 
     if (st && st.status === "working") return;
     if (st && (st.status === "done" || st.status === "skip") && st.src === src) return;
     if (st && st.status === "done" && st.src !== src) TT.ui.unmountView(content); // yeniden üretildi
-    if (!src.trim() || isStreaming(el)) { state.set(el, { status: "wait", src, at: now }); return; }
-    if (!st || st.src !== src || st.status !== "wait") { state.set(el, { status: "wait", src, at: now }); return; }
+    if (!src.trim() || isStreaming(el)) { state.set(content, { status: "wait", src, at: now }); return; }
+    if (!st || st.src !== src || st.status !== "wait") { state.set(content, { status: "wait", src, at: now }); return; }
     if (now - st.at < STABLE_MS) return;
 
-    if (TT.lang.detect(src).lang !== "en") { state.set(el, { status: "skip", src }); return; }
+    if (TT.lang.detect(src).lang !== "en") { state.set(content, { status: "skip", src }); return; }
     translateAssistant(el, content, src);
   }
 
   async function translateAssistant(el, content, src) {
-    state.set(el, { status: "working", src });
+    state.set(content, { status: "working", src });
     try {
       const clone = content.cloneNode(true);
       clone.removeAttribute("id");
@@ -257,9 +288,9 @@
       blocks.forEach((b, k) => b.replaceChildren(TT.html.markupToFragment(document, out[k], items[k].slots, fmt).fragment));
       clone.classList.add("tt-translated");
 
-      if ((content.textContent || "") !== src) { state.delete(el); return; } // bu arada değişti, sonra tekrar
+      if ((content.textContent || "") !== src) { state.delete(content); return; } // bu arada değişti, sonra tekrar
       const { setNote } = TT.ui.mountView(content, clone, { note: "Token Tax · çeviri", kind: "assistant" });
-      state.set(el, { status: "done", src });
+      state.set(content, { status: "done", src });
 
       const trText = clone.textContent || "";
       const counts = await bg({ type: "tt:count", texts: [src, trText] }).then((x) => x.counts).catch(() => null);
@@ -268,7 +299,7 @@
         bg({ type: "tt:stats", delta: { responses: 1, replyTokensEn: counts[0], replyTokensNative: counts[1] } }).catch(() => {});
       }
     } catch (err) {
-      state.set(el, { status: "skip", src });
+      state.set(content, { status: "skip", src });
       TT.ui.pill(`Cevap çevrilemedi: ${err.message}`, "error", null, 7000);
     }
   }

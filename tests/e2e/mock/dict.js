@@ -22,6 +22,7 @@ export const DICT = {
     "This New Year, set the table for the people who matter. Our porcelain dinnerware set serves six and is dishwasher safe, so you can spend more time at the table and less time cleaning up.":
       "Bu yılbaşı, sofranı değer verdiğin insanlar için kur. Porselen yemek takımımız altı kişilik ve bulaşık makinesinde yıkanabilir; böylece temizliğe değil sofraya daha çok vakit ayırırsın.",
     "A few tips:": "Birkaç ipucu:",
+    "I'll check what usually works for dinnerware posts first.": "Önce yemek takımı paylaşımlarında genelde neyin işe yaradığına bakacağım.",
     "Post it with a photo of a fully set table.": "Tamamen kurulmuş bir sofranın fotoğrafıyla paylaş.",
     "Add one clear call to action, such as a link in your bio.": "Biyografindeki bağlantı gibi tek ve net bir eylem çağrısı ekle.",
     "hello": "merhaba",

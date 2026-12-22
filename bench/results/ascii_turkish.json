@@ -1,0 +1,36 @@
+{
+ "sohbet": {
+  "cl100k": {
+   "duzgun": 1.7432,
+   "karaktersiz": 1.6343,
+   "artis": 0.9375
+  },
+  "o200k": {
+   "duzgun": 1.3193,
+   "karaktersiz": 1.3913,
+   "artis": 1.0545
+  },
+  "gemma": {
+   "duzgun": 1.2291,
+   "karaktersiz": 1.3142,
+   "artis": 1.0693
+  }
+ },
+ "haber": {
+  "cl100k": {
+   "duzgun": 1.8798,
+   "karaktersiz": 1.761,
+   "artis": 0.9368
+  },
+  "o200k": {
+   "duzgun": 1.4147,
+   "karaktersiz": 1.5036,
+   "artis": 1.0628
+  },
+  "gemma": {
+   "duzgun": 1.3934,
+   "karaktersiz": 1.4976,
+   "artis": 1.0748
+  }
+ }
+}

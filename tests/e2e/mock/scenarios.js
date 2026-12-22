@@ -15,6 +15,8 @@ export const SCENARIOS = {
   claude: {
     prompt:
       "Yılbaşı kampanyası için Acar Home'un porselen yemek takımına kısa bir Instagram metni yazar mısın? Ton samimi ama abartısız olsun.",
+    // Gerçek Claude'da araç kullanımı olunca cevap birden çok metin bloğuna bölünür.
+    preamble: "<p>I'll check what usually works for dinnerware posts first.</p>",
     reply: [
       "<p>Here is a short caption you can use:</p>",
       "<blockquote><p>This New Year, set the table for the people who matter. Our porcelain dinnerware set serves six and is dishwasher safe, so you can spend more time at the table and less time cleaning up.</p></blockquote>",

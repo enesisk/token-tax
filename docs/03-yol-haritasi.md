@@ -28,7 +28,7 @@
 ## Ay 2: büyüme deneyi
 
 - [ ] Türkçe açılış sayfası + 30 saniyelik ekran kaydı (aynı soru, sağda token farkı)
-- [ ] Hikâye: "OpenAI Türkiye'den Altan Bey'in konferansta söylediği token vergisi". Ölçülmüş rakamla anlat (1,32×, %24)
+- [ ] Hikâye: "Altınbaş'taki bir konuşmada duyduğum token israfı". Ölçülmüş rakamla anlat (1,32×, %24)
 - [ ] Hedef kanallar: üniversite toplulukları, Türk yazılımcı toplulukları, Ekşi/Reddit r/Turkey, LinkedIn
 - [ ] Ölçü: 4 haftada 500 kurulum, %30 haftalık aktif kullanım
 
