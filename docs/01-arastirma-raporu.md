@@ -7,7 +7,7 @@
 
 ## Kısa sonuç
 
-1. **Vergi gerçek ama sanıldığından küçük.** Bugünkü modellerde Türkçe aynı anlam için **1,2–1,5 kat** token harcıyor. GPT-4o/GPT-5 tokenizer'ında oran **1,32**. Bu, metin tokenlarında **yaklaşık %24 tasarruf** demek. Eski tokenizer'larda (GPT-4, eski Claude) oran **1,7–2,0**.
+1. **Vergi gerçek ve modele göre değişiyor.** Aynı haber metninin Türkçesi **Claude Opus 5.6'da 1,70 kat**, GPT-4o/GPT-5'te 1,41 kat token tutuyor. Sohbet tarzı metinde GPT-4o/GPT-5 oranı **1,32**, yani metin tokenlarında **yaklaşık %24 tasarruf**. Claude sohbet setinde henüz ölçülmedi.
 2. **Ücretli çeviriyle para hesabı tutmuyor.** 10 mesajlık tipik bir sohbette DeepL veya Google'a ödenen çeviri ücreti, kazanılan token değerinin **7 ile 130 katı**. Hesap yalnızca bedava çeviriyle tutuyor. Chrome'un cihaz içi çevirmeni (ücretsiz ve özel) bu yüzden varsayılan motor oldu.
 3. **Abonelikte fayda platforma göre değişiyor.** ChatGPT, Ağustos 2026'dan beri ücretsiz ve Go planlarında metin mesajını sınırlamıyor. Orada token tasarrufunun limite etkisi yok. Claude'da limit mesaj ve sohbet uzunluğuna bağlı, yani tasarruf doğrudan daha fazla mesaja dönüşüyor.
 4. **En güçlü kullanıcı kitlesi:** Claude Pro/Max'ta uzun sohbet yapan ve limite takılan Türkçe kullanıcılar, sonra API ile kendi uygulamasını yazan geliştiriciler. "Para kazandırır" vaadi yerine "aynı limitle daha uzun sohbet + Türkçe konforu + gizlilik" mesajı dürüst olan.
@@ -28,9 +28,10 @@
 
 | Tokenizer (kullanan modeller) | Sohbet TR/EN | Haber TR/EN | Haber IT/EN | Haber ES/EN | TR karakter/token |
 |---|---:|---:|---:|---:|---:|
+| **Claude Opus 5.6** (sayım servisi) | ölçülmedi | **1,70** | 1,47 | 1,40 | 1,86 |
 | o200k: GPT-4o, GPT-5 | **1,32** | 1,41 | 1,38 | 1,25 | 3,56 |
 | cl100k: GPT-4 (eski) | 1,74 | 1,88 | 1,54 | 1,44 | 2,65 |
-| Claude (eski, yayımlanmış) | 2,01 | 2,14 | 1,71 | 1,55 | 2,26 |
+| Claude 2 dönemi (2023, artık kullanılmıyor) | 2,01 | 2,14 | 1,71 | 1,55 | 2,26 |
 | Gemini/Gemma | **1,23** | 1,39 | 1,26 | 1,20 | 3,65 |
 | Llama 3 | 1,29 | 1,39 | 1,54 | 1,44 | 3,58 |
 | Qwen 2.5 | 1,49 | 1,59 | 1,53 | 1,43 | 3,10 |
@@ -49,7 +50,7 @@
 - **Kod oranı düşürüyor.** Teknik kategoride oran 1,15, akademik/iş metinlerinde 1,4–1,5. Kod her iki dilde aynı olduğundan çevrilecek bir şey yok.
 - **Cevaplar da vergiye tabi.** Model cevabı tarzındaki metinlerde oran 1,36 (o200k). Türkçe cevap isteyen kullanıcı çıktıda da fazla ödüyor. Çıktı tokenı girdiden 5–8 kat pahalı olduğu için asıl kazanç burada.
 - **İtalyanca ve İspanyolca da etkileniyor** ama Türkçe kadar değil. İspanyolca, o200k'de 1,25.
-- **Güncel Claude tokenizer'ı ölçülmedi.** Anthropic yeni tokenizer'ını yerel olarak yayımlamadı. Fiyat sayfasındaki nota göre yeni tokenizer aynı metin için yaklaşık %30 daha fazla token üretiyor; Sonnet 4.6 ve öncesi eski tokenizer'ı kullanıyor. Türkçe oranını kesin görmek için `bench/count_claude.mjs` betiği Anthropic'in ücretsiz `count_tokens` uç noktasıyla ölçüm yapar (API anahtarı gerekir). Tablodaki "Claude (eski)" satırını güncel Claude için kullanmayın.
+- **Güncel Claude ölçüldü (ek, 22 Aralık 2026).** Claude Opus 5.6'da aynı haber metninin Türkçesi İngilizcesinden **1,70 kat** token tutuyor (143.021 / 83.984). GPT-4o/GPT-5'te bu oran 1,41. Ölçüm Anthropic'in `count_tokens` servisiyle, NTREX-128'in 124 çevirisinde yapıldı; servis sayıların tahmini olduğunu belirtiyor. Haber metninde bu, İngilizceye çevrilen metin tokenlarında yaklaşık %41 azalma demek. Sohbet setinde Claude henüz ölçülmedi. Tablodaki "Claude 2 dönemi" satırını güncel Claude için kullanmayın.
 - **Dış kaynakla tutarlı.** Towards AI'daki bağımsız bir yazı Türkçe için modele göre 1,3–2,2 kat aralığı veriyor; GPT-5 kuşağı için yaklaşık 1,3. Bizim ölçümümüz (1,32) bununla örtüşüyor.
 
 ---

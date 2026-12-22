@@ -208,6 +208,7 @@ try {
     const views = page.locator(".tt-view.tt-assistant");
     await page.waitForFunction(() => document.querySelectorAll(".tt-view.tt-assistant").length >= 2, null, { timeout: 15000 });
     assert.match(await views.nth(0).textContent(), /Önce yemek takımı paylaşımlarında/);
+    await page.waitForFunction(() => /GPT tokenizer'ıyla tahmini/.test(document.body.textContent), null, { timeout: 5000 });
   });
   await step("Claude: cevap data-is-streaming=false olunca çevrildi (alıntı ve liste dahil)", async () => {
     const view = page.locator(".tt-view.tt-assistant").nth(1);

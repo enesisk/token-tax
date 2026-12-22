@@ -21,6 +21,9 @@
     translateResponses: true, reviewBeforeSend: false, askEnglishReply: false, glossary: "",
   };
   const REPLY_HINT = "(Reply in English.)"; // isteğe bağlı; ~5 token ekler, kısa mesajlarda kazancı yiyebilir
+  // Sayım o200k ile yapılır. Claude'un güncel tokenizer'ı yayımlanmadığı için orada sonuç yalnızca tahmindir.
+  const EST = site.id === "claude" ? "~" : "";
+  const EST_NOTE = site.id === "claude" ? ", GPT tokenizer'ıyla tahmini" : "";
   let settings = { ...DEFAULTS };
   const active = () => settings.enabled && (settings.sites || {})[site.id] !== false;
 
@@ -156,7 +159,7 @@
       TT.composer.setText(c, en);
 
       const counts = await bg({ type: "tt:count", texts: [text, en] }).then((x) => x.counts).catch(() => null);
-      const note = counts ? `${counts[0]} → ${counts[1]} token (${pct(counts[0], counts[1])})` : "";
+      const note = counts ? `${EST}${counts[0]} → ${counts[1]} token (${pct(counts[0], counts[1])}${EST_NOTE})` : "";
       if (counts) bg({ type: "tt:stats", delta: { prompts: 1, promptTokensNative: counts[0], promptTokensSent: counts[1], fallbacks: r.fallback ? 1 : 0 } }).catch(() => {});
 
       if (!send) {
@@ -295,7 +298,7 @@
       const trText = clone.textContent || "";
       const counts = await bg({ type: "tt:count", texts: [src, trText] }).then((x) => x.counts).catch(() => null);
       if (counts) {
-        setNote(`Model İngilizce yazdı: ${counts[0]} token · Türkçesi ${counts[1]} token olurdu (${pct(counts[1], counts[0])})`);
+        setNote(`Model İngilizce yazdı: ${EST}${counts[0]} token · Türkçe çevirisi ${EST}${counts[1]} token (${pct(counts[1], counts[0])}${EST_NOTE})`);
         bg({ type: "tt:stats", delta: { responses: 1, replyTokensEn: counts[0], replyTokensNative: counts[1] } }).catch(() => {});
       }
     } catch (err) {

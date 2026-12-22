@@ -18,10 +18,13 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11, "text.color"
 
 NAMES = {"o200k_base": "OpenAI GPT-4o / GPT-5", "cl100k_base": "OpenAI GPT-4 (eski)",
          "claude_legacy": "Claude (eski, yayımlanmış)", "gemini_gemma": "Gemini / Gemma",
-         "llama3": "Llama 3", "qwen2_5": "Qwen 2.5", "deepseek_v3": "DeepSeek V3"}
+         "claude_opus_5_6": "Claude Opus 5.6", "llama3": "Llama 3", "qwen2_5": "Qwen 2.5", "deepseek_v3": "DeepSeek V3"}
 
 # 1) Token vergisi: TR/EN oranı
-rows = sorted(S["tokenizers"].items(), key=lambda kv: kv[1]["chat"]["ratio"])
+CL = json.loads((HERE / "results/langs_claude.json").read_text())["ratios"]["tur"]
+rows = [(k, v) for k, v in S["tokenizers"].items() if k != "claude_legacy"]
+rows.append(("claude_opus_5_6", {"chat": {"ratio": 0}, "ntrex": {"tr_ratio": CL}}))  # sohbet setinde ölçülmedi
+rows.sort(key=lambda kv: kv[1]["ntrex"]["tr_ratio"])
 labels = [NAMES[k] for k, _ in rows]
 chat = [v["chat"]["ratio"] for _, v in rows]
 news = [v["ntrex"]["tr_ratio"] for _, v in rows]
@@ -31,7 +34,8 @@ h = 0.36
 ax.barh([i + h / 2 + 0.01 for i in y], chat, height=h, color=BLUE, label="Sohbet tarzı metin (36 çift)")
 ax.barh([i - h / 2 - 0.01 for i in y], news, height=h, color=ORANGE, label="Haber metni, NTREX (1.997 cümle)")
 for i, v in enumerate(chat):
-    ax.text(v + 0.02, i + h / 2, f"{v:.2f}×", va="center", fontsize=10, color=INK)
+    ax.text(v + 0.02, i + h / 2, f"{v:.2f}×".replace(".", ",") if v else "sohbette ölçülmedi", va="center", fontsize=10, color=INK if v else MUTED)
+    ax.text(news[i] + 0.02, i - h / 2, f"{news[i]:.2f}×".replace(".", ","), va="center", fontsize=10, color=INK)
 ax.axvline(1.0, color=MUTED, lw=1, ls=(0, (3, 3)))
 ax.text(1.0, len(rows) - 0.35, " İngilizce = 1,00", color=MUTED, fontsize=9, va="bottom")
 ax.set_yticks(list(y), labels)

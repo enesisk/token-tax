@@ -48,9 +48,9 @@ textarea{width:100%;min-height:92px;padding:12px;border:1px solid var(--line);bo
 .facts b{display:block;font-size:34px;line-height:1.1;margin-bottom:6px}.facts p{margin:0}
 </style>
 <section class="band" style="padding-top:0"><div class="in facts">
-<div><b>%88 → %41</b><p>GPT-4'ten GPT-4o'ya geçişte Türkçenin fazladan token yükü yarıdan aza indi. Sorun gerçek ama küçülüyor.</p></div>
-<div><b>124'te 105.</b><p>GPT-4o/5'te Türkçe, en ağır yük taşıyan dillerden değil. 104 çeviri Türkçeden daha fazla token tutuyor.</p></div>
-<div><b>+%6</b><p>"Teşekkürler" yerine "tesekkurler" yazmak GPT-4o/5'te token sayısını haber metinlerinde %6 artırıyor. Eski GPT-4'te ise tam tersine azaltıyordu.</p></div>
+<div><b>+%70</b><p>Claude Opus 5.6'da aynı haberin Türkçesi, İngilizcesinden bu kadar fazla token tutuyor. GPT-4o/5'te fark %41.</p></div>
+<div><b>%88 → %41</b><p>GPT-4'ten GPT-4o'ya geçişte Türkçenin fazladan token yükü yarıdan aza indi.</p></div>
+<div><b>+%6</b><p>"Teşekkürler" yerine "tesekkurler" yazmak GPT-4o/5'te token sayısını haber metinlerinde %6 artırıyor.</p></div>
 </div></section>
 
 <style>
@@ -63,12 +63,13 @@ textarea{width:100%;min-height:92px;padding:12px;border:1px solid var(--line);bo
 </style>
 <section class="band" style="padding-top:0"><div class="in">
 <h2>Aynı haber, 124 çeviri</h2>
-<p>1.997 cümlelik aynı haber metni her çeviride kaç token tutuyor? İngilizcesi 1,00. Asıl büyük yük, az konuşulan ve Latin alfabesi kullanmayan dillerde.</p>
+<p>1.997 cümlelik aynı haber metni her çeviride kaç token tutuyor? İngilizcesi 1,00. En ağır yük çoğunlukla Latin alfabesi kullanmayan dillerde.</p>
 <div class="row" id="toks"></div>
 <div class="row"><input id="q" type="search" placeholder="Dil ara" aria-label="Dil ara"></div>
 <p class="mut" id="sum" aria-live="polite"></p>
 <ol id="list"></ol>
 <p class="mut" style="margin-top:20px">Çubuklar 5 kattan sonra kesik çizilir, sayılar gerçek değerdir. Veri seti İngilizceden çevrildiği için oranlar bir miktar yukarı kaymış olabilir: çeviriler genelde kaynağından uzun olur. Metin haber dilidir, sohbette oranlar değişir (Türkçe sohbet setimizde GPT-4o/5 için 1,32). Bölgesel varyantlar ayrı sayıldı.</p>
+<p class="mut">Claude'un güncel tokenizer'ı yayımlanmadı. O sütun 22 Aralık 2026'da Anthropic'in token sayım servisiyle ölçüldü, servis sayıların tahmini olduğunu belirtiyor. Oranlar her modelin kendi İngilizcesine göredir, modellerin fiyatını karşılaştırmaz.</p>
 <p class="mut">Veri: <a href="https://github.com/MicrosoftTranslator/NTREX" style="color:inherit">NTREX-128</a>, Microsoft, CC BY-SA 4.0. Tokenizer: gpt-tokenizer, MIT. Hazırlayan: Enes Kemal Işık, <a href="https://github.com/enesisk/token-tax" style="color:inherit">Token Tax</a>.</p>
 </div></section>
 
@@ -95,7 +96,7 @@ for(const i of['tr','en'])$(i).oninput=()=>{[...$('presets').children].forEach(b
 $('ascii').onclick=e=>{asc=!asc;e.currentTarget.setAttribute('aria-pressed',asc);run()};
 pick(0);
 const s=document.createElement('script');s.src='o200k-play.js';s.onload=run;s.onerror=()=>{$('ctr').textContent='Tokenizer yüklenemedi. Sayfayı yenile.';$('key').textContent='Sayım yapılamadı.'};document.body.append(s);
-const T=[['GPT-4 (2023)',2],['GPT-4o / GPT-5',3],['Gemma / Gemini ailesi',4]];let col=3;
+const T=[['GPT-4 (2023)',2],['GPT-4o / GPT-5',3],['Gemma / Gemini ailesi',4]];let col=3;if(window.CLAUDE){T.unshift(['Claude Opus 5.6',5]);col=5}
 function list(){const all=[...LANGS].sort((x,y)=>y[col]-x[col]),q=$('q').value.trim().toLocaleLowerCase('tr');
  const r=all.findIndex(l=>l[0]==='tur');$('sum').textContent=`Türkçe ${f(all[r][col])} ile ${r+1}. sırada. ${all.filter(l=>l[col]>=2).length} çeviri İngilizcenin en az iki katı token tutuyor.`;
  $('list').innerHTML=all.filter(l=>l[1].toLocaleLowerCase('tr').includes(q)).map(l=>`<li${l[0]==='tur'?' class="me"':''}><span>${l[1]}</span><span><i${l[col]>5?' class="cut"':''} style="width:${Math.min(l[col],5)*20}%"></i></span><em>${f(l[col])}</em></li>`).join('')||'<li>Bu isimde bir dil yok.</li>';

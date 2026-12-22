@@ -22,8 +22,8 @@
     $("savedTokens").textContent = fmt(saved);
     $("billed").textContent = fmt(s.billedChars);
     $("statsHint").textContent = native
-      ? `Türkçe yazışsaydın ${fmt(native)} token olacaktı; modele ${fmt(actual)} token gitti. Sayım o200k (GPT-4o/GPT-5) tokenizer'ıyla.`
-      : "Henüz veri yok. Sayım o200k (GPT-4o/GPT-5) tokenizer'ıyla yapılır.";
+      ? `Türkçe yazışsaydın ${fmt(native)} token olacaktı; modele ${fmt(actual)} token gitti. Sayım GPT-4o/GPT-5 tokenizer'ıyla (o200k); Claude'daki mesajlar için tahminidir.`
+      : "Henüz veri yok. Sayım o200k (GPT-4o/GPT-5) tokenizer'ıyla yapılır; Claude için tahminidir.";
   }
 
   function renderSettings() {
